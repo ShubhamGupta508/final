@@ -18,11 +18,11 @@ app.post("/", async (req, res) => {
     //console.log(req.body)
     let ok = await User.findOne({}).sort({ _id: -1 })
     console.log(ok.id)
-    let id=ok.id+1
-    let newUser = new User({id,...req.body})
+    let id = ok.id + 1
+    let newUser = new User({ id, ...req.body })
     newUser.save()
         .then((result) => {
-            res.status(201).json({ message: "data success", data: result })
+            res.status(201).json({ message: "data success", data: result, info: "this is changes" })
         })
         .catch((err) => {
             res.status(501).json({ message: err.message })
